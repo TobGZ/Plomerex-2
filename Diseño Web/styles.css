@@ -1,0 +1,994 @@
+/* ============================================
+   RESET Y CONFIGURACIÓN BASE
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Colores principales - Nueva paleta obligatoria */
+  --color-deep-navy: #0F1A2B; /* Header y footer */
+  --color-midnight-blue: #1C2E4A; /* Hero */
+  --color-dusty-blue: #52677D; /* Botones, links e íconos */
+  --color-ivory: #BDC4D4; /* Tarjetas y secciones secundarias */
+  --color-buttercream: #D1CFC9; /* Fondo general y separadores */
+  
+  /* Colores derivados para uso específico */
+  --color-primary: var(--color-dusty-blue); /* Botones principales */
+  --color-primary-dark: var(--color-deep-navy); /* Hover y variaciones oscuras */
+  --color-primary-light: #6B7F95; /* Variación más clara de Dusty Blue */
+  --color-secondary: #25D366; /* Verde WhatsApp (mantener) */
+  --color-secondary-dark: #1ebe57;
+  --color-text: var(--color-deep-navy); /* Texto principal sobre fondos claros */
+  --color-text-light: #2A3A4F; /* Texto sobre fondos claros */
+  --color-text-lighter: #52677D; /* Texto secundario */
+  --color-text-on-dark: #FFFFFF; /* Texto sobre fondos oscuros */
+  --color-text-on-light: var(--color-deep-navy); /* Texto sobre fondos claros */
+  --color-bg: #f3eeee; /* Fondo general */
+  --color-bg-light: var(--color-ivory); /* Fondos alternos */
+  --color-bg-section: var(--color-ivory); /* Secciones secundarias */
+  --color-bg-card: var(--color-ivory); /* Tarjetas */
+  --color-border: rgba(15, 26, 43, 0.15); /* Bordes sutiles */
+  --color-shadow: rgba(15, 26, 43, 0.1);
+  --color-shadow-hover: rgba(15, 26, 43, 0.2);
+
+  /* Tipografía */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Espaciado */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-xxl: 4rem;
+
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.4s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.6;
+  color: var(--color-text-on-light);
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+}
+
+/* ============================================
+   CONTENEDOR PRINCIPAL
+   ============================================ */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-sm);
+}
+
+/* ============================================
+   BOTÓN FLOTANTE WHATSAPP
+   ============================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  z-index: 1000;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  color: white;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+  background-color: var(--color-secondary-dark);
+}
+
+.whatsapp-float svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* ============================================
+   BOTÓN FLOTANTE VOLVER ARRIBA
+   ============================================ */
+.scroll-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-dusty-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--color-shadow-hover);
+  z-index: 1000;
+  transition: all var(--transition-normal);
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  color: white;
+  
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-to-top.visible:hover {
+  transform: translateY(-4px);
+}
+
+.scroll-to-top svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* ============================================
+   ENCABEZADO / HEADER
+   ============================================ */
+.header {
+  background-color: var(--color-deep-navy); /* Deep Navy - Header */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-md) 0;
+  position: relative;
+  z-index: 999;
+  box-shadow: 0 2px 8px rgba(15, 26, 43, 0.2);
+  height: 150px;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.logo-img {
+  height: auto !important;
+  width: 200px;
+  transition: transform var(--transition-normal);
+  cursor: pointer;
+  margin-left: -60px;
+  margin-top: -50px;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+} 
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-on-dark); /* Texto claro sobre Deep Navy */
+  margin: 0;
+  line-height: 1.2;
+}
+
+.logo .tagline {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: var(--font-weight-normal);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.nav {
+  display: none;
+  gap: var(--spacing-md);
+  align-items: center;
+  margin-top: -60px;
+}
+
+.nav-link {
+  color: var(--color-text-on-dark); /* Texto claro sobre Deep Navy */
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+  font-size: 0.95rem;
+  transition: color var(--transition-fast);
+  position: relative;
+  padding: var(--spacing-xs) 0;
+}
+
+.nav-link:hover {
+  color: var(--color-ivory); /* Ivory en hover */
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-dusty-blue); /* Dusty Blue */
+  transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-secondary);
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9rem;
+  transition: all var(--transition-normal);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--color-secondary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+.btn-whatsapp svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Menú hamburguesa para mobile */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-text-on-dark); /* Texto claro sobre Deep Navy */
+  border-radius: 3px;
+  transition: all var(--transition-normal);
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Navegación mobile activa */
+.nav.mobile-active {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-deep-navy);
+  padding: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+/* ============================================
+   BOTONES
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: 0.875rem 1.75rem;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
+  transition: all var(--transition-normal);
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--color-dusty-blue); /* Dusty Blue - Botones principales */
+  color: var(--color-text-on-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-deep-navy); /* Deep Navy al hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(82, 103, 125, 0.4);
+}
+
+.btn-secondary {
+  background-color: var(--color-dusty-blue); /* Dusty Blue */
+  color: var(--color-text-on-dark);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-midnight-blue); /* Midnight Blue al hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--color-shadow-hover);
+}
+
+.btn-large {
+  padding: 1.125rem 2.25rem;
+  font-size: 1.125rem;
+}
+
+.btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ============================================
+   SECCIÓN HERO / INICIO
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-midnight-blue); /* Midnight Blue - Hero */
+  background-image: url('https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--color-text-on-dark);
+  text-align: center;
+  padding: var(--spacing-xxl) var(--spacing-sm);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(28, 46, 74, 0.9) 0%, rgba(15, 26, 43, 0.85) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.6;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  opacity: 0.95;
+}
+
+.hero .btn-primary {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   TÍTULOS DE SECCIÓN
+   ============================================ */
+.section-title {
+  font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-on-light);
+  text-align: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================
+   SECCIÓN SERVICIOS
+   ============================================ */
+.servicios {
+  padding: var(--spacing-xxl) 0;
+  background-color: var(--color-bg); /* Buttercream - fondo general */
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.card {
+  background-color: var(--color-bg-card); /* Ivory - Tarjetas */
+  border-radius: 12px;
+  padding: var(--spacing-xl);
+  box-shadow: 0 4px 16px var(--color-shadow);
+  transition: all var(--transition-normal);
+  text-align: center;
+  border: 1px solid var(--color-border);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px var(--color-shadow-hover);
+}
+
+.card-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-dusty-blue) 0%, var(--color-primary-light) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-on-dark);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-on-light);
+  margin-bottom: var(--spacing-md);
+}
+
+.card-text {
+  color: var(--color-text-light);
+  line-height: 1.7;
+  margin-bottom: var(--spacing-md);
+}
+
+.card-link {
+  color: var(--color-dusty-blue); /* Dusty Blue - Links */
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: all var(--transition-fast);
+}
+
+.card-link:hover {
+  color: var(--color-deep-navy); /* Deep Navy al hover */
+  gap: var(--spacing-sm);
+}
+
+/* ============================================
+   SECCIÓN ZONAS
+   ============================================ */
+.zonas {
+  padding: var(--spacing-xxl) 0;
+  background-color: var(--color-bg-section); /* Ivory - Sección secundaria */
+}
+
+.zone-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.zone-card {
+  background-color: var(--color-bg); /* mismo color que el body */
+  border-radius: 12px;
+  padding: var(--spacing-lg);
+  box-shadow: 0 2px 8px var(--color-shadow);
+  transition: all var(--transition-normal);
+}
+
+.zone-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px var(--color-shadow-hover);
+}
+
+.zone-card h3 {
+  font-size: 1.375rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-dusty-blue); /* Dusty Blue */
+  margin-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-dusty-blue);
+  padding-bottom: var(--spacing-xs);
+}
+
+.zone-card ul {
+  list-style: none;
+}
+
+.zone-card li {
+  padding: var(--spacing-xs) 0;
+  color: var(--color-text-light);
+  position: relative;
+  padding-left: var(--spacing-md);
+}
+
+.zone-card li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-dusty-blue); /* Dusty Blue - Íconos */
+  font-weight: var(--font-weight-bold);
+}
+
+.zone-cta {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background-color: var(--color-bg-card); /* Ivory - contraste */
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.zone-cta p {
+  font-size: 1.125rem;
+  color: var(--color-text-on-light);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   SECCIÓN FAQ
+   ============================================ */
+.faq {
+  padding: var(--spacing-xxl) 0;
+  background-color: var(--color-bg); /* Buttercream - alternando con secciones */
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background-color: var(--color-bg-card); /* Ivory - Tarjetas FAQ */
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  margin-bottom: var(--spacing-md);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.faq-item:hover {
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.faq-question {
+  width: 100%;
+  padding: var(--spacing-lg);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-primary);
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-on-light);
+  transition: all var(--transition-fast);
+}
+
+.faq-question:hover {
+  color: var(--color-dusty-blue); /* Dusty Blue */
+}
+
+.faq-question svg {
+  width: 20px;
+  height: 20px;
+  transition: transform var(--transition-normal);
+  color: var(--color-text-light);
+}
+
+.faq-question[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-normal), padding var(--transition-normal);
+  padding: 0 var(--spacing-lg);
+}
+
+.faq-answer.active {
+  max-height: 500px;
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.faq-answer p {
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+/* ============================================
+   SECCIÓN SOBRE NOSOTROS / CONTACTO
+   ============================================ */
+.about {
+  padding: var(--spacing-xxl) 0;
+  background-color: var(--color-bg-section); /* Ivory - Sección secundaria */
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.about-text {
+  background-color: var(--color-bg); /* Buttercream - contraste con fondo Ivory */
+  padding: var(--spacing-xl);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+.about-text .section-title {
+  text-align: left;
+  margin-bottom: var(--spacing-lg);
+}
+
+.about-text p {
+  color: var(--color-text-light);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-md);
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text);
+}
+
+.feature svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-dusty-blue); /* Dusty Blue - Íconos */
+  flex-shrink: 0;
+}
+
+.contact-info {
+  background-color: var(--color-bg); /* Buttercream - contraste */
+  padding: var(--spacing-xl);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  text-align: center;
+}
+
+.contact-info h3 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-on-light);
+  margin-bottom: var(--spacing-lg);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-light);
+}
+
+.contact-item svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-dusty-blue); /* Dusty Blue - Íconos */
+  flex-shrink: 0;
+}
+
+.contact-info .btn-primary {
+  margin-top: var(--spacing-lg);
+}
+
+/* ============================================
+   PIE DE PÁGINA / FOOTER
+   ============================================ */
+.footer {
+  background-color: var(--color-deep-navy); /* Deep Navy - Footer */
+  color: rgba(255, 255, 255, 0.85);
+  padding: var(--spacing-xl) 0 var(--spacing-md);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.footer-info h3 {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-on-dark);
+  margin-bottom: var(--spacing-md);
+}
+
+.footer-info p {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+}
+
+.footer-contact {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-whatsapp {
+  width: 50px;
+  height: 50px;
+  background-color: var(--color-secondary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  color: white;
+}
+
+.footer-whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  background-color: var(--color-secondary-dark);
+}
+
+.footer-whatsapp svg {
+  width: 28px;
+  height: 28px;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media (min-width: 768px) {
+  :root {
+    font-size: 17px;
+  }
+
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+
+  .logo-img {
+    height: 55px;
+  }
+
+  .logo h1 {
+    font-size: 1.75rem;
+  }
+
+  .nav {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav.mobile-active {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .zone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    grid-template-columns: 1.5fr 1fr;
+  }
+
+  .about-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-info {
+    text-align: left;
+  }
+
+  .contact-item {
+    justify-content: flex-start;
+  }
+
+  .footer-content {
+    grid-template-columns: 1.5fr 1fr;
+    text-align: left;
+  }
+
+  .footer-contact {
+    justify-content: flex-end;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - DESKTOP
+   ============================================ */
+@media (min-width: 1024px) {
+  :root {
+    font-size: 18px;
+  }
+
+  .hero {
+    min-height: 700px;
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.375rem;
+  }
+
+  .section-title {
+    font-size: 3rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .zone-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .about-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .whatsapp-float {
+    width: 70px;
+    height: 70px;
+    bottom: 30px;
+    left: 30px;
+  }
+
+  .whatsapp-float svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .scroll-to-top {
+    width: 70px;
+    height: 70px;
+    bottom: 30px;
+    right: 30px;
+  }
+
+  .scroll-to-top svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ============================================
+   ACCESIBILIDAD
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+

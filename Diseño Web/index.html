@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plomerex</title>
+  <meta name="description" content="Servicio profesional de plomeria las 24 horas. Atención inmediata y trabajos garantizados.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/5491112345678?text=Hola,%20necesito%20información%20sobre%20el%20servicio" 
+     target="_blank" 
+     class="whatsapp-float" 
+     aria-label="Contactar por WhatsApp">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <!-- Botón flotante Volver Arriba -->
+  <button class="scroll-to-top" 
+          id="scrollToTop" 
+          aria-label="Volver arriba">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="Img/Logo.png" alt="Plomerex" class="logo-img">
+        </div>
+        <nav class="nav" id="nav">
+          <a href="#inicio" class="nav-link">Inicio</a>
+          <a href="#servicios" class="nav-link">Servicios</a>
+          <a href="#zonas" class="nav-link">Zonas</a>
+          <a href="#faq" class="nav-link">Preguntas Frecuentes</a>
+          <a href="#sobre-nosotros" class="nav-link">Sobre Nosotros</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sección Hero / Inicio -->
+  <section id="inicio" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h2 class="hero-title">Servicio de Plomería las 24hs</h2>
+      <p class="hero-subtitle">Servicio profesional de urgencias de plomería, instalaciones sanitarias y mantenimiento general. Atención inmediata y trabajos garantizados.</p>
+      <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20un%20servicio%20de%20plomeria%20urgente" 
+         target="_blank" 
+         class="btn btn-primary btn-large">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        Solicitar Servicio Ahora
+      </a>
+    </div>
+  </section>
+
+  <!-- Sección Servicios -->
+  <section id="servicios" class="servicios">
+    <div class="container">
+      <h2 class="section-title">Nuestros Servicios</h2>
+      <p class="section-subtitle">Soluciones profesionales para todas tus necesidades de plomería.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9h18M3 9l2-2m-2 2l2 2m16-2l-2-2m2 2l-2 2M3 9v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9M3 9V3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Reparación de Cañerias</h3>
+          <p class="card-text">Atención inmediata las 24 horas para destapaciones de emergencia. Equipos profesionales y soluciones rápidas.</p>
+          <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20un%20servicio%20de%20reparación%20de%20cañerías" 
+             target="_blank" 
+             class="card-link">
+            Consultar →
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M7 8h10M7 12h10M7 16h6M2 4h20"></path>
+              <circle cx="18" cy="6" r="1"></circle>
+            </svg>
+          </div>
+          <h3 class="card-title">Instalaciones Sanitarias</h3>
+          <p class="card-text">Instalación completa de sistemas sanitarios, asegurando seguridad, eficiencia y cumplimiento técnico.</p>
+          <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20un%20servicio%20de%20instalación%20de%20sanitarios" 
+             target="_blank" 
+             class="card-link">
+            Consultar →
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              <path d="M12 2.69V12"></path>
+              <path d="M8 16l1-4h6l1 4"></path>
+              <path d="M10 20h4"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Pérdidas de Agua</h3>
+          <p class="card-text">Localización y reparación rápida de pérdidas de agua para evitar desperdicios y daños estructurales.</p>
+          <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20un%20servicio%20de%20perdida%20de%20agua" 
+             target="_blank" 
+             class="card-link">
+            Consultar →
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v8M12 10l-3-1.5v6l3-1.5v8M12 10l3-1.5v6l-3-1.5"></path>
+              <circle cx="12" cy="8" r="1.5"></circle>
+              <path d="M9 8.5h6M9 14.5h6"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Cambio de Grifería</h3>
+          <p class="card-text">Detección y reparación de cañerías dañadas, roturas u obstrucciones, con soluciones duraderas.</p>
+          <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20un%20servicio%20de%20cambio%20de%20grifería" 
+             target="_blank" 
+             class="card-link">
+            Consultar →
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+          </div>
+          <h3 class="card-title">Mantenimiento General</h3>
+          <p class="card-text">Programas de mantenimiento periódico para evitar problemas y mantener tus sanitarios en perfecto estado.</p>
+          <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20información%20sobre%20mantenimiento" 
+             target="_blank" 
+             class="card-link">
+            Consultar →
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="6" width="16" height="14" rx="2"></rect>
+              <path d="M4 10h16M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 14h8M8 18h8"></path>
+              <circle cx="12" cy="16" r="1"></circle>
+            </svg>
+          </div>
+          <h3 class="card-title">Arreglo de Inodoros/Mochilas</h3>
+          <p class="card-text">Reparación y reemplazo de cañerías dañadas. Soluciones duraderas con materiales de primera calidad.</p>
+          <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20un%20ervicio%de%20arreglo%20de%20inodoros/mochilas" 
+             target="_blank" 
+             class="card-link">
+            Consultar →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Zonas de Servicio -->
+  <section id="zonas" class="zonas">
+    <div class="container">
+      <h2 class="section-title">Zonas de Servicio</h2>
+      <p class="section-subtitle">Atendemos en toda el área metropolitana y alrededores.</p>
+      <div class="zone-grid">
+        <div class="zone-card">
+          <h3>Zona Norte</h3>
+          <ul>
+            <li>San Isidro</li>
+            <li>Vicente López</li>
+            <li>Olivos</li>
+            <li>Martínez</li>
+            <li>Acassuso</li>
+          </ul>
+        </div>
+        <div class="zone-card">
+          <h3>Zona Oeste</h3>
+          <ul>
+            <li>Morón</li>
+            <li>San Miguel</li>
+            <li>Ituzaingó</li>
+            <li>Merlo</li>
+            <li>Moreno</li>
+          </ul>
+        </div>
+        <div class="zone-card">
+          <h3>Zona Sur</h3>
+          <ul>
+            <li>Avellaneda</li>
+            <li>Lanús</li>
+            <li>Lomas de Zamora</li>
+            <li>Quilmes</li>
+            <li>Berazategui</li>
+          </ul>
+        </div>
+        <div class="zone-card">
+          <h3>Capital Federal</h3>
+          <ul>
+            <li>Todos los barrios</li>
+            <li>Atendemos en toda la ciudad</li>
+            <li>Servicio rápido</li>
+            <li>24 horas</li>
+          </ul>
+        </div>
+      </div>
+      <div class="zone-cta">
+        <p>¿No estás seguro si cubrimos tu zona?</p>
+        <a href="https://wa.me/5491126185270?text=Hola,%20quiero%20saber%20si%20atienden%20en%20mi%20zona" 
+           target="_blank" 
+           class="btn btn-secondary">
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Preguntas Frecuentes -->
+  <section id="faq" class="faq">
+    <div class="container">
+      <h2 class="section-title">Preguntas Frecuentes</h2>
+      <p class="section-subtitle">Resolvemos tus dudas más comunes.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Cuánto cuesta un servicio?</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>El costo depende del tipo de servicio, la ubicación y la complejidad del trabajo. Ofrecemos precios transparentes. Contáctanos por WhatsApp para una cotización personalizada.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Atienden las 24 horas?</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Sí, ofrecemos servicio las 24 horas del día, los 7 días de la semana, incluyendo feriados. Entendemos que las emergencias no esperan, por eso estamos siempre disponibles para ayudarte.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Cuánto tiempo tardan en llegar?</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>El tiempo de respuesta depende de la ubicación y el tráfico, pero siempre priorizamos las emergencias para llegar lo antes posible.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Qué métodos de pago aceptan?</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Aceptamos efectivo, transferencia bancaria y Mercado Pago. El pago se realiza al finalizar el trabajo, una vez que verifiques que todo funciona correctamente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Ofrecen garantía por el trabajo realizado?</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Sí, todos nuestros trabajos tienen garantía. Si el problema persiste en un plazo razonable, volvemos para resolverlo definitivamente.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>¿Qué debo hacer si tengo una emergencia ahora?</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Simplemente contáctanos por WhatsApp haciendo clic en cualquier botón de contacto de esta página. Te responderemos de inmediato y coordinaremos el servicio lo antes posible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Sobre Nosotros / Contacto -->
+  <section id="sobre-nosotros" class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2 class="section-title">Sobre Nosotros</h2>
+          <p>Somos un equipo de profesionales con más de 10 años de experiencia en servicios de plomería. Nos especializamos en brindar soluciones rápidas, efectivas y garantizadas.</p>
+          <p>Nuestro compromiso es llegar rápido, trabajar con profesionalismo y dejar tu problema resuelto. Utilizamos equipos y técnicas profesionales para asegurar los mejores resultados.</p>
+          <div class="about-features">
+            <div class="feature">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Trabajos garantizados</span>
+            </div>
+            <div class="feature">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Atención 24 horas</span>
+            </div>
+            <div class="feature">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Precios transparentes</span>
+            </div>
+            <div class="feature">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Equipos profesionales</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-info">
+          <h3>Información de Contacto</h3>
+          <div class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>+54 9 11 2618-5270</span>
+          </div>
+          <div class="contact-item">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>contacto@destapacionesexpress.com</span>
+          </div>
+          <a href="https://wa.me/5491126185270?text=Hola,%20quiero%20más%20información" 
+             target="_blank" 
+             class="btn btn-primary btn-large">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-info">
+          <h3>Destapaciones Express</h3>
+          <p>Servicio profesional de plomería las 24 horas. Atención inmediata y trabajos garantizados.</p>
+        </div>
+        <div class="footer-contact">
+          <a href="https://wa.me/5491126185270?text=Hola,%20necesito%20información" 
+             target="_blank" 
+             class="footer-whatsapp">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Destapaciones Express. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
